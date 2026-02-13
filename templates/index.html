@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🎬 WatcHit 🎬</title>
+    <style>
+
+        body {
+            background: url('{{ url_for("static", filename="c.jpg") }}') repeat-y; /* repeat vertically only */
+            background-position: top center; /* align to top center */
+            background-size: 100% auto;     /* stretch image to full width, keep original height */
+            background-attachment: scroll;  /* image scrolls with page */
+            color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+
+
+
+        /* Main content box */
+        .container {
+            background-color: rgba(0, 0, 0, 0.790); /* black with transparency */
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 179, 0, 0.4);
+        }
+
+        h1 {
+            color: #FFB300;
+            text-shadow: 0 0 10px rgba(255, 179, 0, 0.6);
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #FF8F00;
+            margin-top: 40px;
+        }
+
+        p{
+            font-size: 20px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        form {
+            margin-bottom: 30px;
+            margin-top: 50px;
+        }
+
+        input {
+            background-color: #000000;
+            color: #FFFFFF;
+            border: 1px solid #FFB300;
+            padding: 10px;
+            border-radius: 6px;
+            width: 80%;
+            max-width: 400px;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 5px rgba(255, 179, 0, 0.8);
+        }
+
+        button {
+            background-color: #FFB300;
+            color: #000000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 179, 0, 0.4);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #FF8F00;
+            box-shadow: 0 0 15px rgba(255, 179, 0, 0.7);
+        }
+
+        .results {
+            margin-top: 20px;
+        }
+
+        .movie {
+            background: #ffffff;
+            color: #000000;
+            font-weight: bold;
+            margin: 10px auto;
+            width: 80%;
+            max-width: 400px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 179, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .movie:hover {
+            box-shadow: 0 0 15px rgba(255, 179, 0, 0.5);
+            transform: scale(1.02);
+        }
+
+        label {
+            color: #FFB300;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 WatcHit 🎬</h1>
+        <p>Choose your tale, Let the flicks sail!</p>
+
+        <form method="POST">
+            <label>Enter keywords or story:</label><br><br>
+            <input type="text" name="keywords" placeholder="Type keywords" required>
+            <br><br>
+            <button type="submit">Get Recommendations</button>
+        </form>
+
+        {% if selected_keywords %}
+            <h2>Top recommendations for "{{ selected_keywords }}"</h2>
+            <div class="results">
+                {% for rec in recommendations %}
+                    <div class="movie">{{ rec }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
